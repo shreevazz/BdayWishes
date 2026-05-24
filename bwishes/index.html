@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>May 26 • Lily</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght=100;200;300;400;500;700&family=Playfair+Display:ital,wght=0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-pure: #000000;
+            --bg-card: rgba(5, 5, 5, 0.92);
+            --border-gray: #121212;
+            --text-muted: #444444;
+            --text-pure: #ffffff;
+            --spotlight-radius: 340px;
+            
+            /* Fluid Card Sizing Engine */
+            --card-w: clamp(180px, 15vw, 260px); 
+            --card-h: clamp(250px, 22vw, 360px);
+            --pink-glow: #ff69b4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-pure);
+            color: var(--text-pure);
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- IMMERSIVE INTRO BACKGROUND STAGE --- */
+        .intro-stage {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            background: #000000;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 24px;
+            padding-top: calc(40px + env(safe-area-inset-top));
+            padding-bottom: calc(40px + env(safe-area-inset-bottom));
+        }
+
+       .intro-text-box {
+           width: 100%;
+           max-width: 900px;
+           text-align: center;
+           font-size: 1.65rem; /* Increased from 1.65rem */
+           font-weight: 100;
+           line-height: 1.5; /* Adjusted for readability at a larger size */
+           letter-spacing: -0.2px;
+           color: var(--text-pure);
+           margin-bottom: 50px;
+           word-wrap: break-word;
+       }
+
+        .intro-birthday-heading {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            /* Massive desktop scale fitting the screen width beautifully */
+            font-size: clamp(2.5rem, 9vw, 9rem); 
+            line-height: 1.1; /* Keeps the massive bounding box compact and clean */
+            letter-spacing: -3px;
+            font-weight: 700; 
+            letter-spacing: -2px;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            opacity: 0;
+            transform: translateY(30px);
+            text-align: center;
+            display: block;
+            transition: 
+                opacity 1.8s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+                color 1.5s cubic-bezier(0.25, 1, 0.5, 1),
+                text-shadow 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .intro-birthday-heading.reveal-heading {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .intro-birthday-heading.unlocked {
+            color: #ffffff;
+            transform: translateY(-10px) scale(1.02);
+            text-shadow: 
+                0 0 25px rgba(255, 105, 180, 0.95), 
+                0 0 50px rgba(255, 105, 180, 0.65);
+        }
+
+        .scroll-hint {
+            margin-top: 40px;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--text-muted);
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        .scroll-hint.show-hint {
+            opacity: 1;
+        }
+
+        /* --- FIXED CANVAS DUAL SHADOW ENGINE --- */
+        .bg-fixed-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            opacity: 0; 
+            transition: opacity 2s ease;
+        }
+
+        .bg-ambient-layer, .bg-interactive-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+        }
+
+        .bg-ambient-layer { opacity: 0.04; filter: grayscale(100%); }
+
+        .bg-interactive-grid {
+            --mask-x: 50vw;
+            --mask-y: 50vh;
+            -webkit-mask-image: radial-gradient(circle var(--spotlight-radius) at var(--mask-x) var(--mask-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+            mask-image: radial-gradient(circle var(--spotlight-radius) at var(--mask-x) var(--mask-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .bg-tile { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+        /* --- GALLERY TOP CONTAINER --- */
+        .gallery-top-stage {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            overflow: hidden; 
+            background: transparent;
+            padding: 80px 40px; 
+        }
+
+        .hero-title-wrap {
+            margin-bottom: 16px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            /* Enlarged header code spanning dynamically across desktop viewports */
+            font-size: clamp(2.5rem, 9.5vw, 9.5rem);
+            font-weight: 200;
+            line-height: 1.0;
+            letter-spacing: -4px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .neon-text {
+            color: var(--text-muted);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .neon-text.unlocked, .neon-text:hover {
+            color: var(--text-pure);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.6);
+        }
+
+        /* --- RUNTIME FLOATING DECK OBJECTS --- */
+        .floating-photo {
+            position: absolute; 
+            width: var(--card-w);
+            height: var(--card-h);
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            opacity: 0;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.85);
+            z-index: 5; 
+            cursor: pointer;
+            pointer-events: none;
+            display: none; 
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease;
+            will-change: transform, left, top;
+        }
+
+        .floating-photo.active { display: block; opacity: 1; pointer-events: auto; }
+        
+        .floating-photo:hover { 
+            border-color: rgba(255, 255, 255, 0.4); 
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.15); 
+            z-index: 50 !important; 
+        }
+        
+        .floating-photo.photo-illuminated {
+            border-color: #ffffff !important;
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.85) !important;
+            transform: scale(1.08) translateY(-10px) !important;
+            z-index: 100 !important; 
+        }
+
+        /* --- BLEND NARRATION MIDDLE GROUND --- */
+        .blend-section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 80px 24px; 
+            background: #000000; 
+            position: relative;
+            z-index: 10; 
+            overflow: hidden;
+        }
+
+        .match-score-block {
+            text-align: center;
+            margin-bottom: 60px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .match-progress-container {
+            width: 100%;
+            height: 8px; 
+            background: rgba(255, 255, 255, 0.08);
+            position: relative;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 99px; 
+        }
+
+        .match-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #ffffff;
+            border-radius: 99px; 
+            box-shadow: 0 0 12px #ffffff;
+            transition: width 0.05s linear;
+        }
+
+        .counter-number {
+            font-size: 6.5rem;
+            font-weight: 400; 
+            color: var(--text-muted);
+            letter-spacing: -3px;
+            line-height: 1;
+            transition: all 0.8s ease;
+            margin-bottom: 10px;
+        }
+        .counter-number.illuminated {
+            color: var(--text-pure);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        .blend-title {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .story-row {
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 320px;
+            position: relative;
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .story-row.reveal-row {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-text-box {
+            flex: 1;
+            font-size: clamp(1.15rem, 2vw, 1.45rem);
+            font-weight: 200;
+            line-height: 1.7;
+            color: var(--text-pure);
+            letter-spacing: -0.2px;
+        }
+
+        .story-text-box span.word, .intro-text-box span.word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            margin-right: 5px;
+        }
+
+        .story-text-box span.word.revealed, .intro-text-box span.word.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .editorial-wishes {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: #ffffff;
+        }
+
+        .text-right { text-align: right; }
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+
+        .blend-card-container {
+            width: var(--card-w);
+            height: var(--card-h);
+            position: relative;
+            flex-shrink: 0;
+            perspective: 1000px;
+        }
+
+        .blend-photo-card {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            /* Enhanced cubic bezier timing for dynamic rotation entries */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 1.2s ease;
+        }
+
+        /* Enforce absolute spatial rotation mechanics */
+        .blend-photo-card.slide-in-left { 
+            opacity: 1 !important; 
+            transform: rotate(-7deg) translateZ(0); 
+        }
+        .blend-photo-card.slide-in-right { 
+            opacity: 1 !important; 
+            transform: rotate(7deg) translateZ(0); 
+        }
+
+        .blend-photo-card.neon-raised,
+        .blend-photo-card:hover {
+            border-color: #ffffff !important;
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.6) !important;
+            transform: scale(1.06) rotate(0deg) translateY(-10px) translateZ(30px) !important;
+            z-index: 50 !important;
+        }
+
+        /* --- INTUITIVE VINYL OUTRO FOOTER --- */
+        .vinyl-outro-footer {
+            background-color: transparent; 
+            border-top: 1px solid #111111;
+            padding: 160px 40px 0px 40px;
+            padding-bottom: env(safe-area-inset-bottom);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .vinyl-sleeve-matrix {
+            width: 100%;
+            max-width: 1350px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 90px;
+            border-bottom: 1px solid #161616;
+            padding-bottom: 55px;
+            position: relative;
+            z-index: 5;
+            gap: 40px;
+        }
+
+        .liner-notes-block {
+            text-align: left;
+        }
+
+        .liner-notes-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .liner-notes-value {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #888888;
+            letter-spacing: -0.2px;
+        }
+
+        .vinyl-audio-deck {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .vinyl-audio-deck:hover .liner-notes-value {
+            color: #ffffff;
+        }
+
+        /* --- SPECTRUM STAGE BOUNDS --- */
+        .immersive-spectrum-container {
+            position: relative;
+            width: 100vw;
+            height: 320px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .vinyl-stamp-heading {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 700;
+            color: #111111;
+            font-size: 16vw; 
+            line-height: 1; 
+            letter-spacing: -4px;
+            user-select: none;
+            -webkit-user-select: none;
+            text-align: center;
+            width: 100%;
+            position: absolute;
+            bottom: 45px;
+            left: 0;
+            z-index: 1; 
+            cursor: pointer;
+            background: none; /* Ensures no background color tags are attached to the text block */
+            text-shadow: none; /* No glow at all by default */
+            transition: text-shadow 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+       .vinyl-stamp-heading.illuminated-letters {
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.9),  /* Tight intense white halo */
+        0 0 30px rgba(255, 255, 255, 0.6),  /* Medium white bloom */
+        0 0 60px rgba(255, 255, 255, 0.3);  /* Wide outer ambient dispersion */
+}
+ 
+
+
+
+        #live-analyzer-canvas {
+            width: 100%;
+            height: 180px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 2; 
+            pointer-events: none;
+        }
+
+        /* --- STABLE CROSS-PLATFORM MOBILE ENGINE --- */
+        @media (max-width: 768px) {
+            :root { 
+                --card-w: 130px; 
+                --card-h: 180px; 
+                --spotlight-radius: 170px;
+            }
+            .hero h1 { 
+                font-size: 2.8rem !important; 
+                letter-spacing: -1px !important;
+            }
+            .intro-birthday-heading { 
+                font-size: 2.2rem !important; 
+                letter-spacing: -0.5px !important;
+            }
+            .bg-ambient-layer, .bg-interactive-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+                grid-template-rows: repeat(4, 1fr); 
+            }
+            
+            .story-row {
+                flex-direction: column !important;
+                justify-content: center;
+                gap: 24px;
+                min-height: auto;
+                text-align: center !important;
+                margin: 40px 0;
+            }
+            .story-text-box {
+                text-align: center !important;
+                font-size: 1.05rem !important;
+                order: 1;
+            }
+            .blend-card-container {
+                order: 2;
+            }
+            
+            .blend-photo-card.slide-in-left { transform: rotate(-3deg); }
+            .blend-photo-card.slide-in-right { transform: rotate(3deg); }
+            
+            .counter-number { font-size: 4.5rem; }
+            .vinyl-sleeve-matrix { 
+                flex-direction: column; 
+                align-items: center;
+                gap: 30px; 
+                text-align: center;
+            }
+            .liner-notes-block { text-align: center !important; width: 100%; }
+            .vinyl-stamp-heading { font-size: 22vw; letter-spacing: -1px; }
+            .immersive-spectrum-container { height: 260px; }
+            #live-analyzer-canvas { height: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PERSISTENT INTRO FRAME -->
+    <div class="intro-stage" id="intro-overlay">
+        <div class="intro-text-box" id="intro-typing-box"></div>
+        <h1 class="intro-birthday-heading" id="bday-heading" onclick="unlockExperience()">Happy Birthday, Lily!</h1>
+        <div class="scroll-hint" id="hint-scroll">Scroll down to continue</div>
+    </div>
+
+    <!-- AUDIO CORE -->
+    <audio id="bg-music" loop preload="auto" crossorigin="anonymous">
+        <source src="dekha_hi_nahi.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FIXED CANVAS PATTERN ENGINE -->
+    <div class="bg-fixed-canvas" id="canvas-layer">
+        <div class="bg-ambient-layer">
+            <img src="Lily 1.jpeg" class="bg-tile"><img src="Lily 2.jpeg" class="bg-tile">
+            <img src="Lily 3.jpeg" class="bg-tile"><img src="Lily 4.jpeg" class="bg-tile">
+            <img src="Lily 5.jpeg" class="bg-tile"><img src="Lily 6.jpeg" class="bg-tile">
+            <img src="Lily 7.jpeg" class="bg-tile"><img src="Lily 8.jpeg" class="bg-tile">
+        </div>
+
+        <div class="bg-interactive-grid" id="reveal-mask">
+            <img src="Lily 1.jpeg" class="bg-tile"><img src="Lily 2.jpeg" class="bg-tile">
+            <img src="Lily 3.jpeg" class="bg-tile"><img src="Lily 4.jpeg" class="bg-tile">
+            <img src="Lily 5.jpeg" class="bg-tile"><img src="Lily 6.jpeg" class="bg-tile">
+            <img src="Lily 7.jpeg" class="bg-tile"><img src="Lily 8.jpeg" class="bg-tile">
+        </div>
+    </div>
+
+    <!-- ZONE 1: GALLERY CONTAINER -->
+    <div class="gallery-top-stage" id="gallery-hangar">
+        <div class="hero-title-wrap">
+            <div class="hero"><h1 class="neon-text">Sampada's.</h1></div>
+        </div>
+        <div>
+            <h2 class="neon-text" style="font-size: 0.8rem; letter-spacing: 6px; font-weight: 300;">GALLERY</h2>
+        </div>
+
+        <!-- ZONE 1 PHOTOS -->
+        <img src="Lily 1.jpeg" class="floating-photo zone-1-card" id="z1-p1" alt="Lily 1">
+        <img src="Lily 2.jpeg" class="floating-photo zone-1-card" id="z1-p2" alt="Lily 2">
+        <img src="Lily 3.jpeg" class="floating-photo zone-1-card" id="z1-p3" alt="Lily 3">
+        <img src="Lily 4.jpeg" class="floating-photo zone-1-card" id="z1-p4" alt="Lily 4">
+    </div>
+
+    <!-- MIDDLE NARRATION AREA -->
+    <section class="blend-section" id="blend-trigger-section">
+        <div class="match-score-block" id="match-score-block">
+            <div class="blend-title">Taste Match</div>
+            <div class="counter-number" id="live-counter">0%</div>
+            <div class="match-progress-container">
+                <div class="match-progress-bar" id="global-progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="story-row" id="row-1">
+            <div class="blend-card-container">
+                <div class="blend-photo-card" id="blend-card-1" style="background-image: url('Blend Card 1.jpeg');"></div>
+            </div>
+            <div class="story-text-box text-right" id="msg-task-1"></div>
+        </div>
+
+        <div class="story-row" id="row-2">
+            <div class="story-text-box text-left" id="msg-task-2"></div>
+            <div class="blend-card-container">
+                <div class="blend-photo-card" id="blend-card-2" style="background-image: url('Blend Card 2.jpeg');"></div>
+            </div>
+        </div>
+
+        <div class="story-row text-center" id="row-3" style="max-width: 720px; min-height: auto; justify-content: center; margin-top: 20px;">
+            <div class="story-text-box text-center" id="msg-task-3" style="width: 100%; min-height: auto;"></div>
+        </div>
+    </section>
+
+    <!-- IMMERSIVE VINYL OUTRO FOOTER -->
+    <footer class="vinyl-outro-footer" id="footer-anchor">
+        <div class="vinyl-sleeve-matrix">
+            <div class="liner-notes-block">
+                <div class="liner-notes-label">Sleeve Notes</div>
+                <div class="liner-notes-value" style="font-family:'Playfair Display', serif; font-style:italic;">Dekha Hi Nahi — Osho Jain</div>
+            </div>
+            
+            <div class="liner-notes-block">
+                <div class="liner-notes-label">Playback Controller</div>
+                <div class="vinyl-audio-deck" onclick="restartAudioContext()">
+                    <div class="liner-notes-value" id="audio-btn-label">Replay Tracker</div>
+                </div>
+            </div>
+
+            <div class="liner-notes-block" style="text-align: right;">
+                <div class="liner-notes-label">Catalog Positioning</div>
+                <div class="liner-notes-value">Side A • Track 01 • © 2026</div>
+            </div>
+        </div>
+
+        <!-- ZONE 2: FOOTER SPECTRUM BOUNDS -->
+        <div class="immersive-spectrum-container" id="flight-hangar">
+          <div class="vinyl-stamp-heading" onclick="activateRedGlow()">May 26</div>
+            <canvas id="live-analyzer-canvas"></canvas>
+
+            <!-- ZONE 2 PHOTOS -->
+            <img src="Lily 5.jpeg" class="floating-photo zone-2-card" id="z2-p5" alt="Lily 5">
+            <img src="Lily 6.jpeg" class="floating-photo zone-2-card" id="z2-p6" alt="Lily 6">
+            <img src="Lily 7.jpeg" class="floating-photo zone-2-card" id="z2-p7" alt="Lily 7">
+            <img src="Lily 8.jpeg" class="floating-photo zone-2-card" id="z2-p8" alt="Lily 8">
+        </div>
+    </footer>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        let musicActive = false;
+        let blendRunning = false;
+        let experienceActivated = false;
+
+        let audioCtx = null;
+        let analyser = null;
+        let sourceNode = null;
+        let dataArray = [];
+        
+        const canvas = document.getElementById('live-analyzer-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function initAudioAnalyzer() {
+            if (audioCtx) return;
+            
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256; 
+            
+            sourceNode = audioCtx.createMediaElementSource(music);
+            sourceNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            
+            const bufferLength = analyser.frequencyBinCount;
+            dataArray = new Uint8Array(bufferLength);
+            
+            resizeCanvas();
+            renderVisualizerLoop();
+        }
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+            canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function renderVisualizerLoop() {
+            requestAnimationFrame(renderVisualizerLoop);
+            
+            const displayW = canvas.width / window.devicePixelRatio;
+            const displayH = canvas.height / window.devicePixelRatio;
+            
+            ctx.clearRect(0, 0, displayW, displayH);
+            
+            if (!analyser) return;
+            
+            analyser.getByteFrequencyData(dataArray);
+            
+            const barWidth = (displayW / dataArray.length) * 1.1;
+            let barHeight;
+            let x = 0;
+            
+            for (let i = 0; i < dataArray.length; i++) {
+                const rawValue = dataArray[i];
+                const cleanFactor = rawValue / 255;
+                barHeight = cleanFactor * displayH * 0.85; 
+                
+                if (barHeight < 6) barHeight = 6; 
+                
+                const pinkIntensity = Math.floor(150 + (cleanFactor * 105));
+                const glowGlint = Math.floor(90 + (cleanFactor * 50));
+                
+                ctx.fillStyle = `rgb(${pinkIntensity}, ${glowGlint}, 185)`;
+                
+                ctx.shadowBlur = rawValue > 100 ? 18 : 0;
+                ctx.shadowColor = 'rgba(255, 105, 180, 0.55)';
+                
+                ctx.beginPath();
+                ctx.roundRect(x, displayH - barHeight, barWidth - 3, barHeight, [5, 5, 0, 0]);
+                ctx.fill();
+                
+                x += barWidth;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const introWishText = [
+                "I", "still", "hope", "you", "always", "remember", "that", "whenever", "the", "world",
+                "grows", "too", "loud", "or", "your", "<span class='editorial-wishes'>darkest</span>", "of", "days", "creep", "in,",
+                "you’ll", "always", "have", "a", "<span class='editorial-wishes'>safe harbor.</span>",
+                "A", "familiar", "shoulder", "to", "lean", "on,", "a", "steady", "hand", "to", "hold,", 
+                "and", "an", "unwavering", "corner", "of", "the", "world", "to", "rest", "your", "head.",
+                "Some", "bonds", "don’t", "need", "a", "future", "to", "remain", "absolute.",
+                "I’ll", "be", "quietly", "rooting", "for", "you,", "always."
+            ];
+
+            editorialRevealEffect(introWishText, "intro-typing-box", 420, null, () => {
+                setTimeout(() => {
+                    document.getElementById('bday-heading').classList.add('reveal-heading');
+                }, 400);
+            });
+        });
+
+        function unlockExperience() {
+            initAudioAnalyzer();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            if (!musicActive) {
+                document.getElementById('bday-heading').classList.add('unlocked');
+                document.getElementById('canvas-layer').style.opacity = "1";
+                document.getElementById('hint-scroll').classList.add('show-hint');
+                
+                music.volume = 0;
+                music.play().then(() => {
+                    musicActive = true;
+                    let volumeSwell = setInterval(() => {
+                        if (music.volume < 0.4) music.volume += 0.02;
+                        else clearInterval(volumeSwell);
+                    }, 100);
+                }).catch(err => console.log("Audio platform baseline connection ready."));
+            }
+
+            if (!experienceActivated) {
+                experienceActivated = true;
+                spawnZoneEngines();
+            }
+        }
+
+        function restartAudioContext() {
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            music.currentTime = 0;
+            music.volume = 0.4;
+            music.play();
+            const btn = document.getElementById('audio-btn-label');
+            btn.innerText = "Looping Live";
+            setTimeout(() => { btn.innerText = "Replay Tracker"; }, 3000);
+        }
+
+        const maskGrid = document.getElementById('reveal-mask');
+        
+        function updateGlobalSpotlight(clientX, clientY) {
+            if (!musicActive) return;
+            maskGrid.style.setProperty('--mask-x', `${clientX}px`);
+            maskGrid.style.setProperty('--mask-y', `${clientY}px`);
+        }
+        
+        window.addEventListener('mousemove', (e) => updateGlobalSpotlight(e.clientX, e.clientY));
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) updateGlobalSpotlight(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        
+        window.addEventListener('touchend', () => {
+            maskGrid.style.setProperty('--mask-x', `50vw`);
+            maskGrid.style.setProperty('--mask-y', `50vh`);
+        });
+
+        /* --- IMMERSIVE FLOATING SPATIAL DRIVERS --- */
+        let zone1Pool = []; let zone2Pool = [];
+        const CARD_SPEED_Z1 = 0.75; 
+        const CARD_SPEED_Z2 = 1.15; 
+
+        function initDualPhotoZones() {
+            const z1IDs = ['z1-p1','z1-p2','z1-p3','z1-p4'];
+            zone1Pool = z1IDs.map(id => {
+                return {
+                    el: document.getElementById(id), x: -300, y: 0, baseY: 0, direction: Math.random() > 0.5 ? 1 : -1, 
+                    waveOffset: Math.random() * Math.PI * 2, waveSpeed: 0.01 + Math.random() * 0.01,
+                    waveAmplitude: 25 + Math.random() * 15, isFloating: false, containerId: 'gallery-hangar'
+                };
+            });
+
+            const z2IDs = ['z2-p5','z2-p6','z2-p7','z2-p8'];
+            zone2Pool = z2IDs.map(id => {
+                return {
+                    el: document.getElementById(id), x: -300, y: 0, baseY: 0, direction: Math.random() > 0.5 ? 1 : -1, 
+                    waveOffset: Math.random() * Math.PI * 2, waveSpeed: 0.02 + Math.random() * 0.01,
+                    waveAmplitude: 10 + Math.random() * 10, isFloating: false, containerId: 'flight-hangar'
+                };
+            });
+            
+            [...zone1Pool, ...zone2Pool].forEach(p => {
+                p.el.addEventListener('touchstart', () => { if (p.isFloating) p.el.classList.add('photo-illuminated'); }, { passive: true });
+                p.el.addEventListener('mousedown', () => { if (p.isFloating) p.el.classList.add('photo-illuminated'); });
+
+                const removeIllumination = () => p.el.classList.remove('photo-illuminated');
+                p.el.addEventListener('mouseup', removeIllumination);
+                p.el.addEventListener('mouseleave', removeIllumination);
+                p.el.addEventListener('touchend', removeIllumination);
+            });
+
+            const bCard1 = document.getElementById('blend-card-1');
+            const bCard2 = document.getElementById('blend-card-2');
+            [bCard1, bCard2].forEach(card => {
+                card.addEventListener('touchstart', () => card.classList.add('neon-raised'), { passive: true });
+                card.addEventListener('mousedown', () => card.classList.add('neon-raised'));
+                const resetBlendCard = () => card.classList.remove('neon-raised');
+                card.addEventListener('mouseup', resetBlendCard);
+                card.addEventListener('mouseleave', resetBlendCard);
+                card.addEventListener('touchend', resetBlendCard);
+            });
+        }
+
+        function spawnCardInZone(p, hangarId, positionIndex, totalCount) {
+            const hangar = document.getElementById(hangarId);
+            const w = hangar.clientWidth;
+            const h = hangar.clientHeight;
+            const isMobile = window.innerWidth <= 768;
+            
+            const calculatedCardW = isMobile ? 130 : Math.min(w * 0.15, 260);
+
+            p.isFloating = true;
+            p.waveOffset = Math.random() * Math.PI * 2;
+            p.direction = positionIndex % 2 === 0 ? 1 : -1;
+            const staggerOffset = positionIndex * (w / (totalCount / 1.2));
+
+            if (p.direction === 1) {
+                p.x = -calculatedCardW - 40 - staggerOffset;
+            } else {
+                p.x = w + 40 + staggerOffset;
+            }
+
+            if (hangarId === 'gallery-hangar') {
+                p.baseY = h * (isMobile ? 0.25 : 0.15) + Math.random() * (h * (isMobile ? 0.35 : 0.48));
+            } else {
+                p.baseY = h * 0.05 + Math.random() * (h * (isMobile ? 0.10 : 0.18));
+            }
+            
+            p.y = p.baseY;
+            p.el.classList.add('active');
+        }
+
+        function spawnZoneEngines() {
+            zone1Pool.forEach((card, index) => spawnCardInZone(card, 'gallery-hangar', index, zone1Pool.length));
+            zone2Pool.forEach((card, index) => spawnCardInZone(card, 'flight-hangar', index, zone2Pool.length));
+        }
+
+        function animatePhotosLoop() {
+            if (experienceActivated) {
+                const hangar1 = document.getElementById('gallery-hangar');
+                const w1 = hangar1.clientWidth;
+                const isMobile = window.innerWidth <= 768;
+                const calculatedCardW = isMobile ? 130 : Math.min(w1 * 0.15, 260);
+
+                zone1Pool.forEach(p => {
+                    if (p.isFloating && !p.el.classList.contains('photo-illuminated')) {
+                        p.x += (CARD_SPEED_Z1 * p.direction);
+                        p.waveOffset += p.waveSpeed;
+                        let calculatedY = p.baseY + Math.sin(p.waveOffset) * p.waveAmplitude;
+                        p.el.style.left = `${p.x}px`;
+                        p.el.style.top = `${calculatedY}px`;
+
+                        if ((p.direction === 1 && p.x > w1 + 60) || (p.direction === -1 && p.x < -calculatedCardW - 60)) {
+                            p.direction = p.direction * -1;
+                            p.x = p.direction === 1 ? -calculatedCardW - 40 : w1 + 40;
+                            p.baseY = hangar1.clientHeight * (isMobile ? 0.25 : 0.15) + Math.random() * (hangar1.clientHeight * (isMobile ? 0.35 : 0.48));
+                        }
+                    }
+                });
+
+                const hangar2 = document.getElementById('flight-hangar');
+                const w2 = hangar2.clientWidth;
+
+                zone2Pool.forEach(p => {
+                    if (p.isFloating && !p.el.classList.contains('photo-illuminated')) {
+                        p.x += (CARD_SPEED_Z2 * p.direction);
+                        p.waveOffset += p.waveSpeed;
+                        let calculatedY = p.baseY + Math.sin(p.waveOffset) * p.waveAmplitude;
+                        p.el.style.left = `${p.x}px`;
+                        p.el.style.top = `${calculatedY}px`;
+
+                        if ((p.direction === 1 && p.x > w2 + 60) || (p.direction === -1 && p.x < -calculatedCardW - 60)) {
+                            p.direction = p.direction * -1;
+                            p.x = p.direction === 1 ? -calculatedCardW - 40 : w2 + 40;
+                            p.baseY = hangar2.clientHeight * 0.05 + Math.random() * (hangar2.clientHeight * (isMobile ? 0.10 : 0.18));
+                        }
+                    }
+                });
+            }
+            requestAnimationFrame(animatePhotosLoop);
+        }
+
+        initDualPhotoZones(); animatePhotosLoop();
+
+        function editorialRevealEffect(wordsArray, elementId, speedMs, onProgressPercent, onComplete) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = "";
+            wordsArray.forEach(wordStr => {
+                const span = document.createElement('span'); span.className = 'word';
+                span.innerHTML = wordStr; container.appendChild(span);
+            });
+            const spanElements = container.getElementsByClassName('word'); let index = 0;
+            function revealNextWord() {
+                if (index < spanElements.length) {
+                    spanElements[index].classList.add('revealed'); index++;
+                    if (onProgressPercent) onProgressPercent((index / spanElements.length) * 100);
+                    setTimeout(revealNextWord, speedMs);
+                } else if (onComplete) { onComplete(); }
+            }
+            revealNextWord();
+        }
+
+        window.addEventListener('scroll', () => {
+            const triggerArea = document.getElementById('blend-trigger-section');
+            const pos = triggerArea.getBoundingClientRect().top;
+            if (pos < window.innerHeight * 0.45 && !blendRunning && experienceActivated) {
+                blendRunning = true;
+                executeScoreResolution();
+                startNarrationFlow();
+            }
+        }, { passive: true });
+
+        function executeScoreResolution() {
+            const counter = document.getElementById('live-counter');
+            const progressBar = document.getElementById('global-progress-bar');
+            let currentPct = 0;
+            
+            let upTimer = setInterval(() => {
+                if (currentPct < 90) {
+                    currentPct++;
+                    counter.innerText = currentPct + "%";
+                    progressBar.style.width = currentPct + "%";
+                } else {
+                    clearInterval(upTimer);
+                    setTimeout(() => {
+                        let downTimer = setInterval(() => {
+                            if (currentPct > 86) {
+                                currentPct--;
+                                counter.innerText = currentPct + "%";
+                                progressBar.style.width = currentPct + "%";
+                            } else {
+                                clearInterval(downTimer);
+                                setTimeout(() => {
+                                    let climbTimer = setInterval(() => {
+                                        if (currentPct < 90) {
+                                            currentPct++;
+                                            counter.innerText = currentPct + "%";
+                                            progressBar.style.width = currentPct + "%";
+                                        } else {
+                                            clearInterval(climbTimer);
+                                            counter.classList.add('illuminated');
+                                        }
+                                    }, 80);
+                                }, 500);
+                            }
+                        }, 450);
+                    }, 400);
+                }
+            }, 20);
+        }
+
+        function startNarrationFlow() {
+            const phrase1 = ["Our", "rhythm", "fell", "out", "of", "<span class='editorial-wishes'>sync</span>", "for", "a", "split", "second..."];
+            const phrase2 = ["But", "music", "has", "this", "beautiful", "way", "of", "holding", "onto", "people.", "It", "<span class='editorial-wishes'>bridges</span>", "the", "quiet", "spaces", "we", "leave", "behind."];
+            const phrase3 = ["I", "noticed.", "And", "I", "honestly", "couldn't", "let", "that", "stand.", "Spent", "the", "last", "few", "weeks", "streaming", "on", "repeat", "just", "to", "get", "us", "back", "to", "where", "we", "belong.", "<span class='editorial-wishes'>Happy Birthday</span>", "to", "my","dear", "<span class='editorial-wishes'>A.S.S.^.</span>"];
+
+            let card1Triggered = false; let card2Triggered = false;
+            document.getElementById('row-1').classList.add('reveal-row');
+            
+            editorialRevealEffect(phrase1, "msg-task-1", 180, (progress) => {
+                if (progress >= 50 && !card1Triggered) {
+                    card1Triggered = true; document.getElementById('blend-card-1').classList.add('slide-in-left');
+                }
+            }, () => {
+                setTimeout(() => {
+                    document.getElementById('row-2').classList.add('reveal-row');
+                    editorialRevealEffect(phrase2, "msg-task-2", 160, (progress) => {
+                        if (progress >= 50 && !card2Triggered) {
+                            card2Triggered = true; document.getElementById('blend-card-2').classList.add('slide-in-right');
+                        }
+                    }, () => {
+                        setTimeout(() => {
+                            document.getElementById('row-3').classList.add('reveal-row');
+                            editorialRevealEffect(phrase3, "msg-task-3", 140, null, null);
+                        }, 400);
+                    });
+                }, 400);
+            });
+        }
+
+        // This function handles turning the corner lights on and off
+function activateRedGlow() {
+    // 1. Find the "May 26" element on the page
+    const textHeading = document.querySelector('.vinyl-stamp-heading');
+    
+    // 2. If it exists, add or remove the glowing CSS rules
+    if (textHeading) {
+        textHeading.classList.toggle('illuminated-letters');
+    }
+}
+    </script>
+</body>
+</html>
