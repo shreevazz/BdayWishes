@@ -17,7 +17,7 @@
             --text-pure: #ffffff;
             --spotlight-radius: 340px;
             
-            /* Fluid Card Sizing Engine */
+           
             --card-w: clamp(180px, 15vw, 260px); 
             --card-h: clamp(250px, 22vw, 360px);
             --pink-glow: #ff69b4;
@@ -42,7 +42,7 @@
             position: relative;
         }
 
-        /* --- IMMERSIVE INTRO BACKGROUND STAGE --- */
+       
         .intro-stage {
             position: relative;
             width: 100%;
@@ -63,9 +63,9 @@
            width: 100%;
            max-width: 900px;
            text-align: center;
-           font-size: 1.65rem; /* Increased from 1.65rem */
+           font-size: 1.65rem; 
            font-weight: 100;
-           line-height: 1.5; /* Adjusted for readability at a larger size */
+           line-height: 1.5;
            letter-spacing: -0.2px;
            color: var(--text-pure);
            margin-bottom: 50px;
@@ -75,9 +75,8 @@
         .intro-birthday-heading {
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            /* Massive desktop scale fitting the screen width beautifully */
             font-size: clamp(2.5rem, 9vw, 9rem); 
-            line-height: 1.1; /* Keeps the massive bounding box compact and clean */
+            line-height: 1.1;
             letter-spacing: -3px;
             font-weight: 700; 
             letter-spacing: -2px;
@@ -122,7 +121,7 @@
             opacity: 1;
         }
 
-        /* --- FIXED CANVAS DUAL SHADOW ENGINE --- */
+    
         .bg-fixed-canvas {
             position: fixed;
             top: 0;
@@ -158,7 +157,7 @@
 
         .bg-tile { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
-        /* --- GALLERY TOP CONTAINER --- */
+      
         .gallery-top-stage {
             min-height: 100vh;
             width: 100%;
@@ -181,7 +180,7 @@
         }
 
         .hero h1 {
-            /* Enlarged header code spanning dynamically across desktop viewports */
+            
             font-size: clamp(2.5rem, 9.5vw, 9.5rem);
             font-weight: 200;
             line-height: 1.0;
@@ -203,7 +202,7 @@
             text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.6);
         }
 
-        /* --- RUNTIME FLOATING DECK OBJECTS --- */
+        
         .floating-photo {
             position: absolute; 
             width: var(--card-w);
@@ -236,7 +235,7 @@
             z-index: 100 !important; 
         }
 
-        /* --- BLEND NARRATION MIDDLE GROUND --- */
+       
         .blend-section {
             min-height: 100vh;
             width: 100%;
@@ -373,11 +372,11 @@
             cursor: pointer;
             user-select: none;
             -webkit-user-select: none;
-            /* Enhanced cubic bezier timing for dynamic rotation entries */
+            
             transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 1.2s ease;
         }
 
-        /* Enforce absolute spatial rotation mechanics */
+      
         .blend-photo-card.slide-in-left { 
             opacity: 1 !important; 
             transform: rotate(-7deg) translateZ(0); 
@@ -395,7 +394,7 @@
             z-index: 50 !important;
         }
 
-        /* --- INTUITIVE VINYL OUTRO FOOTER --- */
+        
         .vinyl-outro-footer {
             background-color: transparent; 
             border-top: 1px solid #111111;
@@ -455,7 +454,7 @@
             color: #ffffff;
         }
 
-        /* --- SPECTRUM STAGE BOUNDS --- */
+        
         .immersive-spectrum-container {
             position: relative;
             width: 100vw;
@@ -484,15 +483,15 @@
             left: 0;
             z-index: 1; 
             cursor: pointer;
-            background: none; /* Ensures no background color tags are attached to the text block */
-            text-shadow: none; /* No glow at all by default */
+            background: none; 
+            text-shadow: none; 
             transition: text-shadow 1.2s cubic-bezier(0.25, 1, 0.5, 1);
         }
        .vinyl-stamp-heading.illuminated-letters {
     text-shadow: 
-        0 0 10px rgba(255, 255, 255, 0.9),  /* Tight intense white halo */
-        0 0 30px rgba(255, 255, 255, 0.6),  /* Medium white bloom */
-        0 0 60px rgba(255, 255, 255, 0.3);  /* Wide outer ambient dispersion */
+        0 0 10px rgba(255, 255, 255, 0.9),  
+        0 0 30px rgba(255, 255, 255, 0.6), 
+        0 0 60px rgba(255, 255, 255, 0.3); 
 }
  
 
@@ -508,7 +507,7 @@
             pointer-events: none;
         }
 
-        /* --- STABLE CROSS-PLATFORM MOBILE ENGINE --- */
+       
         @media (max-width: 768px) {
             :root { 
                 --card-w: 130px; 
@@ -564,19 +563,18 @@
 </head>
 <body>
 
-    <!-- PERSISTENT INTRO FRAME -->
+  
     <div class="intro-stage" id="intro-overlay">
         <div class="intro-text-box" id="intro-typing-box"></div>
         <h1 class="intro-birthday-heading" id="bday-heading" onclick="unlockExperience()">Happy Birthday, Lily!</h1>
         <div class="scroll-hint" id="hint-scroll">Scroll down to continue</div>
     </div>
 
-    <!-- AUDIO CORE -->
     <audio id="bg-music" loop preload="auto" crossorigin="anonymous">
         <source src="dekha_hi_nahi.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- FIXED CANVAS PATTERN ENGINE -->
+
     <div class="bg-fixed-canvas" id="canvas-layer">
         <div class="bg-ambient-layer">
             <img src="Lily 1.jpeg" class="bg-tile"><img src="Lily 2.jpeg" class="bg-tile">
@@ -593,7 +591,7 @@
         </div>
     </div>
 
-    <!-- ZONE 1: GALLERY CONTAINER -->
+
     <div class="gallery-top-stage" id="gallery-hangar">
         <div class="hero-title-wrap">
             <div class="hero"><h1 class="neon-text">Sampada's.</h1></div>
@@ -602,14 +600,14 @@
             <h2 class="neon-text" style="font-size: 0.8rem; letter-spacing: 6px; font-weight: 300;">GALLERY</h2>
         </div>
 
-        <!-- ZONE 1 PHOTOS -->
-        <img src="Lily 1.jpeg" class="floating-photo zone-1-card" id="z1-p1" alt="Lily 1">
-        <img src="Lily 2.jpeg" class="floating-photo zone-1-card" id="z1-p2" alt="Lily 2">
-        <img src="Lily 3.jpeg" class="floating-photo zone-1-card" id="z1-p3" alt="Lily 3">
-        <img src="Lily 4.jpeg" class="floating-photo zone-1-card" id="z1-p4" alt="Lily 4">
+
+        <img src="Lily 5.jpeg" class="floating-photo zone-1-card" id="z1-p1" alt="Lily 5">
+        <img src="Lily 6.jpeg" class="floating-photo zone-1-card" id="z1-p2" alt="Lily 6">
+        <img src="Lily 7.jpeg" class="floating-photo zone-1-card" id="z1-p3" alt="Lily 7">
+        <img src="Lily 8.jpeg" class="floating-photo zone-1-card" id="z1-p4" alt="Lily 8">
     </div>
 
-    <!-- MIDDLE NARRATION AREA -->
+ 
     <section class="blend-section" id="blend-trigger-section">
         <div class="match-score-block" id="match-score-block">
             <div class="blend-title">Taste Match</div>
@@ -638,7 +636,7 @@
         </div>
     </section>
 
-    <!-- IMMERSIVE VINYL OUTRO FOOTER -->
+   
     <footer class="vinyl-outro-footer" id="footer-anchor">
         <div class="vinyl-sleeve-matrix">
             <div class="liner-notes-block">
@@ -659,16 +657,16 @@
             </div>
         </div>
 
-        <!-- ZONE 2: FOOTER SPECTRUM BOUNDS -->
+        
         <div class="immersive-spectrum-container" id="flight-hangar">
           <div class="vinyl-stamp-heading" onclick="activateRedGlow()">May 26</div>
             <canvas id="live-analyzer-canvas"></canvas>
 
             <!-- ZONE 2 PHOTOS -->
-            <img src="Lily 5.jpeg" class="floating-photo zone-2-card" id="z2-p5" alt="Lily 5">
-            <img src="Lily 6.jpeg" class="floating-photo zone-2-card" id="z2-p6" alt="Lily 6">
-            <img src="Lily 7.jpeg" class="floating-photo zone-2-card" id="z2-p7" alt="Lily 7">
-            <img src="Lily 8.jpeg" class="floating-photo zone-2-card" id="z2-p8" alt="Lily 8">
+            <img src="Lily 1.jpeg" class="floating-photo zone-2-card" id="z2-p5" alt="Lily 1">
+            <img src="Lily 2.jpeg" class="floating-photo zone-2-card" id="z2-p6" alt="Lily 2">
+            <img src="Lily 3.jpeg" class="floating-photo zone-2-card" id="z2-p7" alt="Lily 3">
+            <img src="Lily 4.jpeg" class="floating-photo zone-2-card" id="z2-p8" alt="Lily 4">
         </div>
     </footer>
 
@@ -823,7 +821,7 @@
             maskGrid.style.setProperty('--mask-y', `50vh`);
         });
 
-        /* --- IMMERSIVE FLOATING SPATIAL DRIVERS --- */
+    
         let zone1Pool = []; let zone2Pool = [];
         const CARD_SPEED_Z1 = 0.75; 
         const CARD_SPEED_Z2 = 1.15; 
@@ -1046,12 +1044,11 @@
             });
         }
 
-        // This function handles turning the corner lights on and off
+        
 function activateRedGlow() {
-    // 1. Find the "May 26" element on the page
+ 
     const textHeading = document.querySelector('.vinyl-stamp-heading');
     
-    // 2. If it exists, add or remove the glowing CSS rules
     if (textHeading) {
         textHeading.classList.toggle('illuminated-letters');
     }
